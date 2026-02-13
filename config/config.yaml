@@ -1,0 +1,78 @@
+# Saudi Real Estate Analyzer Configuration
+
+# Scraper Settings
+scraper:
+  max_workers: 10              # Number of concurrent threads
+  timeout: 30                  # Request timeout in seconds
+  retry_attempts: 3            # Maximum retry attempts for failed requests
+  rate_limit: 5                # Requests per second
+  user_agent_rotation: true    # Rotate user agents
+  
+# Cache Settings
+cache:
+  backend: memory              # Cache backend: memory, redis
+  ttl: 3600                    # Time to live in seconds (1 hour)
+  max_size: 1000               # Maximum cache entries
+  
+  # Redis settings (if backend is redis)
+  redis:
+    host: localhost
+    port: 6379
+    db: 0
+
+# Database Settings
+database:
+  path: data/real_estate.db    # SQLite database path
+  batch_size: 100              # Batch insert size
+  
+# Analysis Settings
+analysis:
+  min_listings_per_group: 5    # Minimum listings for trend analysis
+  outlier_method: iqr          # Outlier detection: iqr, zscore
+  price_bins: 10               # Number of bins for price distribution
+  
+# Export Settings
+export:
+  output_dir: data             # Output directory for exports
+  formats:
+    - json
+    - csv
+    - sqlite
+  
+# Logging Settings
+logging:
+  level: INFO                  # Log level: DEBUG, INFO, WARNING, ERROR
+  file: analyzer.log           # Log file path
+  max_bytes: 10485760          # Max log file size (10MB)
+  backup_count: 5              # Number of backup files
+
+# Cities Configuration
+cities:
+  riyadh:
+    url: https://example-saudi-realestate.com/riyadh
+    neighborhoods:
+      - Al Malqa
+      - Al Narjis
+      - Al Olaya
+      - Al Sahafa
+      - King Fahd
+      - Al Yasmin
+      - Al Wurud
+      
+  jeddah:
+    url: https://example-saudi-realestate.com/jeddah
+    neighborhoods:
+      - Al Zahra
+      - Al Hamra
+      - Al Rawdah
+      - Al Salamah
+      - Al Basateen
+      
+  dammam:
+    url: https://example-saudi-realestate.com/dammam
+    neighborhoods:
+      - Al Faisaliyah
+      - Al Shati
+      - Al Adamah
+      - Al Nada
+      - Al Fursan
